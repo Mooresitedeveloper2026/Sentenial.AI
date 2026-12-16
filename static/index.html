@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Sentinel AI — defensive security monitoring and log analysis dashboard.">
+  <title>Sentinel AI — Security operations</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Sentinel AI dashboard">
+        <span class="brand-mark"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M18 2 32 8v10c0 9-5.8 15.4-14 20C9.8 33.4 4 27 4 18V8L18 2Z" fill="currentColor"/><path d="m11.5 19 4.1 4.1 9-9" fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-name">sentinel<span>AI</span><small>SECURITY PLATFORM</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard" data-page="dashboard"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-link" href="#threat-analysis" data-page="threat-analysis"><span class="nav-icon">⌁</span> AI threat analysis <span class="nav-count">3</span></a>
+        <a class="nav-link" href="#log-analyzer" data-page="log-analyzer"><span class="nav-icon">⌕</span> Log analyzer</a>
+        <a class="nav-link" href="#reports" data-page="reports"><span class="nav-icon">▤</span> Security reports</a>
+      </nav>
+      <div class="nav-divider"></div>
+      <div class="workspace-label">PREFERENCES</div>
+      <nav class="nav-list" aria-label="Preferences">
+        <a class="nav-link" href="#settings" data-page="settings"><span class="nav-icon">⚙</span> Settings</a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="support-card">
+        <div class="support-icon">✳</div>
+        <strong>Need a hand?</strong>
+        <p>Ask Sentinel to explain an alert or help prioritize your next steps.</p>
+        <button class="support-button" id="open-assistant">Ask the assistant <span>↗</span></button>
+      </div>
+      <div class="profile">
+        <div class="avatar">AC</div><div><strong>Alex Chen</strong><small>Security analyst</small></div><button class="more-button" aria-label="Profile options">···</button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="crumb-title">Overview</strong></div>
+        <div class="topbar-actions">
+          <label class="global-search"><span>⌕</span><input id="global-search" type="search" placeholder="Search alerts, events..." aria-label="Search alerts"><kbd>⌘ K</kbd></label>
+          <div class="notification-wrap"><button class="icon-button notification-button" id="notification-button" aria-label="Notifications" aria-expanded="false">♧<i></i></button><div class="notifications-popover" id="notifications-popover" hidden></div></div>
+          <div class="top-avatar">AC</div>
+        </div>
+      </header>
+      <div class="page-wrap">
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <section class="page active" id="page-dashboard" data-title="Overview">
+          <div class="page-heading heading-row"><div><div class="eyebrow"><span class="live-dot"></span> WEDNESDAY, DECEMBER 16, 2026</div><h1>Good morning, Alex <span class="wave">✦</span></h1><p>Here’s what’s happening across your security environment today.</p></div><button class="button button-primary" id="run-scan"><span>⟳</span> Run security scan</button></div>
+          <div class="banner"><span class="banner-icon">✦</span><div><strong>Your security posture is looking good</strong><p>Sentinel has blocked <b>1,284 threats</b> this week. Your risk score is down 8% from last week.</p></div><button class="banner-close" aria-label="Dismiss update">×</button></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-label">Overall risk score <span class="info-dot" title="Composite score based on active findings and controls">i</span></div><div class="metric-main"><strong id="metric-risk">24</strong><span class="metric-change positive" id="metric-risk-change">↓ 8%</span></div><div class="risk-meter"><span id="metric-risk-meter" style="width:24%"></span></div><div class="metric-foot"><span class="status-dot green"></span> Low risk <span class="muted">· Updated just now</span></div></article>
+            <article class="metric-card"><div class="metric-label">Threats blocked <span class="metric-label-icon">⌁</span></div><div class="metric-main"><strong id="metric-blocked">1,284</strong><span class="metric-change positive" id="metric-blocked-change">↑ 12%</span></div><div class="sparkline blue-spark"><svg viewBox="0 0 120 34" preserveAspectRatio="none"><path d="M0 26 12 23 24 26 36 12 48 20 60 17 72 8 84 15 96 4 108 11 120 2" /></svg></div><div class="metric-foot"><span class="muted">Compared to last week</span></div></article>
+            <article class="metric-card"><div class="metric-label">Active alerts <span class="metric-label-icon">♧</span></div><div class="metric-main"><strong id="metric-alerts">7</strong><span class="metric-change positive" id="metric-alerts-change">↓ 3</span></div><div class="sparkline amber-spark"><svg viewBox="0 0 120 34" preserveAspectRatio="none"><path d="M0 6 12 12 24 7 36 19 48 12 60 22 72 14 84 26 96 20 108 28 120 25" /></svg></div><div class="metric-foot"><span class="status-dot amber"></span> 2 require attention</div></article>
+            <article class="metric-card"><div class="metric-label">Protected endpoints <span class="metric-label-icon">▦</span></div><div class="metric-main"><strong id="metric-endpoints">98.6<span class="unit">%</span></strong><span class="metric-change positive" id="metric-endpoints-change">↑ 2.4%</span></div><div class="endpoint-track"><span id="metric-endpoints-meter" style="width:98.6%"></span></div><div class="metric-foot"><span class="muted" id="metric-endpoints-note">986 of 1,000 devices protected</span></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel trend-panel"><div class="panel-heading"><div><h2>Threat activity</h2><p>Security events over the last 7 days</p></div><div class="legend"><span><i class="legend-blue"></i>Blocked</span><span><i class="legend-lilac"></i>Investigating</span><select id="trend-range" aria-label="Threat trend period"><option>Last 7 days</option><option>Last 30 days</option></select></div></div><div id="threat-chart" class="chart-area"></div></article>
+            <article class="panel severity-panel"><div class="panel-heading"><div><h2>Threat levels</h2><p>Events by severity</p></div><button class="text-button" data-navigate="threat-analysis">View analysis <span>→</span></button></div><div class="severity-content"><div class="donut-wrap"><div class="donut"><div><strong id="severity-total">43</strong><small>Total events</small></div></div></div><div class="severity-legend"><div><i class="severity-dot critical"></i><span>Critical</span><b data-severity-count="critical">1</b></div><div><i class="severity-dot high"></i><span>High</span><b data-severity-count="high">4</b></div><div><i class="severity-dot medium"></i><span>Medium</span><b data-severity-count="medium">12</b></div><div><i class="severity-dot low"></i><span>Low</span><b data-severity-count="low">26</b></div></div></div></article>
+          </div>
+          <div class="dashboard-grid lower-grid">
+            <article class="panel alerts-panel"><div class="panel-heading"><div><h2>Recent security alerts <span class="heading-badge">7</span></h2><p>Events that may need your attention</p></div><button class="text-button" data-navigate="threat-analysis">View all alerts <span>→</span></button></div><div class="table-wrap"><table><thead><tr><th>ALERT</th><th>SEVERITY</th><th>SOURCE</th><th>TIME</th><th></th></tr></thead><tbody id="alert-rows"></tbody></table></div></article>
+            <article class="panel network-panel"><div class="panel-heading"><div><h2>Network activity</h2><p>Traffic volume · Last 24 hours</p></div><button class="icon-button subtle-button" id="network-details" aria-label="Explain network activity">i</button></div><div class="network-summary"><strong>2.48 <small>TB</small></strong><span class="metric-change positive">↑ 4.2%</span><small>Total traffic</small></div><div id="network-chart" class="network-chart"></div><div class="network-legend"><span><i class="legend-blue"></i>Inbound</span><span><i class="legend-cyan"></i>Outbound</span><span class="muted">Peak: 12:00 PM</span></div></article>
+          </div>
+          <div class="dashboard-grid bottom-grid">
+            <article class="panel login-panel"><div class="panel-heading"><div><h2>Suspicious sign-ins</h2><p>Recent authentication activity</p></div><button class="text-button" data-navigate="threat-analysis">Investigate <span>→</span></button></div><div id="login-list" class="login-list"></div></article>
+            <article class="panel health-panel"><div class="panel-heading"><div><h2>System health</h2><p>Protection status across your environment</p></div><span class="healthy-pill"><i></i> All systems operational</span></div><div id="health-list" class="health-list"></div><div class="health-footer"><span>Last system check</span><strong>Just now <span>↻</span></strong></div></article>
+          </div>
+          <footer class="disclaimer">Sentinel AI provides defensive triage guidance. Verify alerts in your authorized security tools before taking action.</footer>
+        </section>
+        <section class="page" id="page-threat-analysis" data-title="AI Threat Analysis">
+          <div class="page-heading"><div class="eyebrow">INTELLIGENCE CENTER</div><h1>AI threat analysis</h1><p>Understand suspicious activity and prioritize a defensive response.</p></div>
+          <div class="analysis-top"><div class="analysis-callout"><span class="callout-icon">✦</span><div><strong>Threat intelligence, made clear</strong><p>Analyze suspicious patterns, understand the evidence, and get practical next steps. Findings are guidance, not confirmation of a compromise.</p></div></div><button class="button button-primary" id="analysis-sample"><span>⟳</span> Analyze sample activity</button></div>
+          <div class="metric-grid compact-metrics" id="analysis-metrics"></div>
+          <div class="panel analysis-results"><div class="panel-heading"><div><h2>Prioritized findings</h2><p id="analysis-summary">Run a sample analysis or upload authorized logs to view findings.</p></div><div class="filter-group"><select id="severity-filter" aria-label="Filter by severity"><option value="all">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div></div><div id="finding-list" class="finding-list empty-state"><span class="empty-icon">⌁</span><strong>No analysis run yet</strong><p>Run a sample analysis or open Log Analyzer to upload security logs.</p></div></div>
+          <div class="panel assistant-panel"><div class="assistant-heading"><div class="assistant-avatar">✦</div><div><h2>Ask Sentinel AI</h2><p id="ai-mode-label">Available with rule-based guidance</p></div><span class="assistant-secure">◇ Defensive assistant</span></div><div class="chat-messages" id="chat-messages"><div class="chat-bubble assistant-bubble">Hi Alex — I can explain findings, clarify severity, or suggest defensive next steps. What would you like to know?</div></div><form class="chat-form" id="chat-form"><input id="chat-input" type="text" maxlength="2000" placeholder="Ask about your security findings..." autocomplete="off" required><button class="button button-primary" type="submit">Send <span>↑</span></button></form><p class="privacy-note">Your question and summarized findings may be sent to your configured AI provider. Raw uploaded logs are never sent.</p></div>
+        </section>
+        <section class="page" id="page-log-analyzer" data-title="Log Analyzer">
+          <div class="page-heading"><div class="eyebrow">INVESTIGATION TOOLS</div><h1>Log analyzer</h1><p>Upload authorized security logs to surface explainable patterns and recommended actions.</p></div>
+          <div class="panel upload-panel"><div class="upload-zone" id="upload-zone"><div class="upload-icon">↑</div><h2>Drop your log file here</h2><p>or <button class="inline-button" id="browse-files">browse files</button> from your device</p><div class="file-specs"><span>JSON or CSV</span><i></i><span>UTF-8</span><i></i><span>Up to 5 MB</span></div><input id="file-input" type="file" accept=".json,.csv,application/json,text/csv" hidden></div><div class="upload-side"><div class="upload-side-icon">⌁</div><h3>What we look for</h3><ul><li>Repeated failed sign-ins</li><li>Unusual access patterns</li><li>Malware and exfiltration indicators</li><li>Suspicious network activity</li></ul><div class="privacy-callout"><span>◇</span><p>Your logs are analyzed in memory and are not stored. Use synthetic or authorized data only.</p></div></div></div>
+          <div class="upload-progress panel" id="upload-progress" hidden><div class="progress-label"><span id="upload-status">Preparing analysis…</span><strong id="upload-percent">0%</strong></div><div class="progress-track"><span id="upload-progress-bar"></span></div></div>
+          <div class="analysis-output" id="log-results" hidden></div>
+          <div class="panel format-panel"><div class="panel-heading"><div><h2>Supported log formats</h2><p>Use a JSON array of records, or a CSV file with a header row.</p></div><span class="format-icon">{ }</span></div><div class="format-examples"><div><strong>Common JSON fields</strong><code>timestamp, source_ip, username, event, status</code></div><div><strong>Common CSV columns</strong><code>time, client_ip, user, message, result</code></div></div></div>
+        </section>
+        <section class="page" id="page-reports" data-title="Security Reports">
+          <div class="page-heading heading-row"><div><div class="eyebrow">REPORTING CENTER</div><h1>Security reports</h1><p>Export a clear snapshot of recent security activity for your team.</p></div><div class="button-row"><a class="button button-secondary" href="/api/reports/export.csv" download><span>↓</span> Export CSV</a><a class="button button-primary" href="/api/reports/export.pdf" download><span>↓</span> Download PDF</a></div></div>
+          <div class="report-hero"><div class="report-hero-copy"><span class="report-mark">▤</span><div><span class="eyebrow">WEEKLY SECURITY BRIEF</span><h2>Your security at a glance</h2><p>Recent alerts, severity levels, and recommended review priorities in one shareable report.</p><div class="report-meta"><span>◷ Generated live</span><span>·</span><span>Sample workspace data</span></div></div></div><div class="report-actions"><a class="button button-white" href="/api/reports/export.pdf" download>Download report <span>↓</span></a><a href="/api/reports/export.csv" download class="report-csv-link">Export alert data as CSV →</a></div></div>
+          <div class="metric-grid report-metrics"><article class="metric-card"><div class="metric-label">Alerts reviewed</div><div class="metric-main"><strong>43</strong></div><div class="metric-foot"><span class="muted">Across all severity levels</span></div></article><article class="metric-card"><div class="metric-label">High priority</div><div class="metric-main"><strong>5</strong><span class="severity-chip high-chip">Needs review</span></div><div class="metric-foot"><span class="muted">1 critical · 4 high</span></div></article><article class="metric-card"><div class="metric-label">Threats blocked</div><div class="metric-main"><strong>1,284</strong></div><div class="metric-foot"><span class="metric-change positive">↑ 12%</span><span class="muted">week over week</span></div></article><article class="metric-card"><div class="metric-label">Endpoint coverage</div><div class="metric-main"><strong>98.6%</strong></div><div class="metric-foot"><span class="status-dot green"></span> Healthy coverage</div></article></div>
+          <article class="panel report-table-panel"><div class="panel-heading"><div><h2>Recent alert register</h2><p>Included in your downloadable security reports</p></div><span class="healthy-pill"><i></i> Live sample</span></div><div class="table-wrap"><table><thead><tr><th>ALERT ID</th><th>FINDING</th><th>SEVERITY</th><th>CATEGORY</th><th>OBSERVED</th></tr></thead><tbody id="report-rows"></tbody></table></div></article>
+          <p class="disclaimer">Reports use synthetic sample data until you analyze authorized logs. Validate findings with your security team.</p>
+        </section>
+        <section class="page" id="page-settings" data-title="Settings">
+          <div class="page-heading"><div class="eyebrow">WORKSPACE PREFERENCES</div><h1>Settings</h1><p>Customize your dashboard and review assistant configuration.</p></div>
+          <div class="settings-layout"><div class="settings-nav"><a class="selected" href="#settings-general">General</a><a href="#settings-notifications">Notifications</a><a href="#settings-assistant">AI assistant</a><a href="#settings-privacy">Privacy & data</a></div><div class="settings-content">
+            <div class="panel settings-panel" id="settings-general"><div class="settings-section-head"><div><h2>General preferences</h2><p>Set your workspace display and default view.</p></div></div><label class="setting-row"><span><strong>Dashboard refresh</strong><small>Refresh dashboard data when the page loads</small></span><input type="checkbox" class="toggle" id="refresh-setting" checked></label><label class="setting-row"><span><strong>Compact alert list</strong><small>Show more alerts in the overview table</small></span><input type="checkbox" class="toggle" id="compact-setting"></label><label class="setting-row"><span><strong>Default alert filter</strong><small>Choose which alerts are shown first</small></span><select id="default-severity"><option value="all">All severities</option><option value="high">High priority</option><option value="critical">Critical only</option></select></label></div>
+            <div class="panel settings-panel" id="settings-notifications"><div class="settings-section-head"><div><h2>Notifications</h2><p>Choose which updates appear in your workspace.</p></div></div><label class="setting-row"><span><strong>Critical and high alerts</strong><small>Show priority alerts in the notification center</small></span><input type="checkbox" class="toggle" id="priority-notifications" checked></label><label class="setting-row"><span><strong>Weekly security summary</strong><small>Display a reminder to review your weekly report</small></span><input type="checkbox" class="toggle" id="weekly-summary" checked></label></div>
+            <div class="panel settings-panel" id="settings-assistant"><div class="settings-section-head"><div><h2>AI assistant</h2><p>Provider credentials stay on the backend, never in the browser.</p></div><span class="config-status" id="ai-config-status">Checking…</span></div><div class="assistant-settings-info"><span>◇</span><p>Configure <code>AI_API_KEY</code>, <code>AI_API_BASE_URL</code>, and <code>AI_MODEL</code> as backend environment variables. Without a key, Sentinel uses its built-in rule-based assistant.</p></div><label class="setting-row"><span><strong>Assistant response mode</strong><small>Current provider configuration detected by this server</small></span><strong id="ai-config-value">Loading…</strong></label></div>
+            <div class="panel settings-panel" id="settings-privacy"><div class="settings-section-head"><div><h2>Privacy & data</h2><p>Understand how Sentinel handles your security data.</p></div></div><div class="privacy-list"><div><i>✓</i><span><strong>Uploads are processed in memory</strong><small>Analyzed files are not saved to disk or database.</small></span></div><div><i>✓</i><span><strong>AI receives summaries only</strong><small>Raw uploaded log records are never sent to an AI provider.</small></span></div><div><i>✓</i><span><strong>Bring authorized data only</strong><small>Use synthetic or security logs you are authorized to analyze.</small></span></div></div></div>
+            <div class="settings-save-row"><span id="settings-saved" class="saved-note">Preferences are saved in this browser.</span><button class="button button-primary" id="save-settings">Save preferences</button></div>
+          </div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
